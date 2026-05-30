@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('rutas', function (Blueprint $table) {
+            $table->id();
+            $table->string('origen');
+            $table->string('destino');
+            $table->float('cordenada_origen_lat');
+            $table->float('cordenada_origen_lng');
+            $table->float('cordenada_destino_lat');
+            $table->float('cordenada_destino_lng');
+            $table->float('distancia_total');
+            $table->float('duracion_total');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('rutas');
+    }
+};
